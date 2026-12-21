@@ -62,6 +62,16 @@ Understand "stop" as stopping.
 Using is an action applying to one thing.
 Understand "use [something]" as using.
 
+Understand "left" as west when the player is the snake.
+Understand "l" as west when the player is the snake.
+Understand "up" as north when the player is the snake.
+Understand "u" as north when the player is the snake.
+Understand "down" as south when the player is the snake.
+Understand "d" as south when the player is the snake.
+Understand "right" as east when the player is the snake.
+Understand "r" as east when the player is the snake.
+
+
 The camera is part of the Nokia.
 The selfie is part of the camera.
 

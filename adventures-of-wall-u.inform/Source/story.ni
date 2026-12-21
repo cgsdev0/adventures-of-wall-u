@@ -1,8 +1,19 @@
 "Adventures of WALL-U" by "badcop".
 
 Include Vorple by Juhana Leinonen.
+Include Vorple Hyperlinks by Juhana Leinonen.
+Include Vorple Multimedia by Juhana Leinonen.
 Release along with the "Vorple" interpreter.
+Release along with the file "1.png".
+Release along with the file "2.png".
+Release along with the file "3.png".
+Release along with the file "4.png".
+Release along with the file "5.png".
 Use scoring.
+
+When play begins:
+		preload images { "1.png", "2.png", "3.png", "4.png", "5.png" };
+		place an image "1.png" with the description "The Adventures of WALL-U", centered.
 
 Wisconsin is a region.
 
@@ -11,9 +22,7 @@ The park is in Wisconsin. The park is west of the pizzeria.
 
 Cambodia is a region.
 
-The player carries the Nokia. The nokia is a device.
 
-The description of the Nokia is "A large, redesigned Nokia that fits nicely in your human hand."
 
 Instead of eating the nokia, say "For some reason, you feel compelled not to."
 After tasting the nokia, say "Metallic."
@@ -26,6 +35,13 @@ Chapter 1 - The Museum
 
 The museum is a region in Wisconsin.
 The Robot Exhibit is in the museum. "You are in a large room with various robots on display. Directly in front of you is a shattered pane of glass."
+
+The glass is scenery in the Robot Exhibit. The description is "Something punched outwards through this glass. Maybe... it was you?"
+The robots are scenery in the Robot Exhibit. The description is "Various robots that appear to be from different eras. None of them seem functional anymore."
+
+
+The Nokia is in the Robot Exhibit. "You see some sort of cell phone on the floor."
+The nokia is a device. Understand "cell phone" as the nokia. Understand "cellphone" as the nokia. Understand "phone" as the nokia.
 
 The sign is in the Robot Exhibit. The sign is fixed in place.
 
@@ -43,16 +59,45 @@ Understand "play [something]" as playing.
 Stopping is an action applying to nothing.
 Understand "stop" as stopping.
 
-The game is part of the Nokia.
+Using is an action applying to one thing.
+Understand "use [something]" as using.
 
-Instead of playing the game:
-	now the player is the snake;
-	now the snake is in A1;
-	now the score is 1;
-	repeat with C running through cells:
-		Now counter of C is 0;
-	Now counter of A1 is the score;
-	apply rendering.
+The camera is part of the Nokia.
+The selfie is part of the camera.
+
+The description of the Nokia is "A large, redesigned Nokia that fits nicely in your human hand."
+
+Instead of examining the nokia:
+	if the nokia is switched on:
+		say "It looks like it has several functions: ";
+		place a link to command "Play nokia" reading "[line break]-- Play snake";
+		place a link to command "Use camera" reading "[line break]-- Use camera";
+	continue the action.
+
+after switching on the nokia:
+	try examining the nokia.
+
+Instead of using the camera:
+	if the nokia is switched on:
+		say "You took a selfie.";
+		place an image "2.png" with the description "A self-portrait of WALL-U.", centered;
+	otherwise:
+		say "The camera doesn't work when it's off."
+
+Instead of taking a selfie:
+	try using the camera.
+
+Instead of playing the nokia:
+	if the nokia is switched on:
+		now the player is the snake;
+		now the snake is in A1;
+		now the score is 1;
+		repeat with C running through cells:
+			Now counter of C is 0;
+		Now counter of A1 is the score;
+		apply rendering;
+	otherwise:
+		say "You think you might need to turn it on first.".
 
 After going to a cell (called D):
 	if the counter of D > 0:

@@ -29,6 +29,11 @@ placeholder [BLURB] = "A work of interactive fiction."
 
 ! Other material to release
 
+auxiliary "/home/badcop/adventures-of-wall-u/adventures-of-wall-u.materials/1.png" "--" "--"
+auxiliary "/home/badcop/adventures-of-wall-u/adventures-of-wall-u.materials/2.png" "--" "--"
+auxiliary "/home/badcop/adventures-of-wall-u/adventures-of-wall-u.materials/3.png" "--" "--"
+auxiliary "/home/badcop/adventures-of-wall-u/adventures-of-wall-u.materials/4.png" "--" "--"
+auxiliary "/home/badcop/adventures-of-wall-u/adventures-of-wall-u.materials/5.png" "--" "--"
 
 ! Website instructions
 
@@ -47,9 +52,13 @@ template path "/home/badcop/Inform/Templates"
 template path "/nix/store/l5aa53y5in93v0fv39i0709zp4va823n-inform7-6M62/share/inform7/Internal/Templates"
 css
 website "Standard"
-status instruction ||&nbsp;<a href="source:story.ni#line4"><img border=0 src=inform:/doc_images/Reveal.png></a>||
+status instruction ||&nbsp;<a href="source:story.ni#line6"><img border=0 src=inform:/doc_images/Reveal.png></a>||
+status instruction ||&nbsp;<a href="source:story.ni#line7"><img border=0 src=inform:/doc_images/Reveal.png></a>||
+status instruction ||&nbsp;<a href="source:story.ni#line8"><img border=0 src=inform:/doc_images/Reveal.png></a>||
+status instruction ||&nbsp;<a href="source:story.ni#line9"><img border=0 src=inform:/doc_images/Reveal.png></a>||
+status instruction ||&nbsp;<a href="source:story.ni#line10"><img border=0 src=inform:/doc_images/Reveal.png></a>||
+status instruction ||&nbsp;<a href="source:story.ni#line11"><img border=0 src=inform:/doc_images/Reveal.png></a>||
 status alternative ||Using 'Release along with cover art', to provide something more distinctive than the default artwork above&nbsp;<a href=inform:/doc403.html><img border=0 src=inform:/doc_images/help.png></a>||
-status alternative ||Using 'Release along with a file of "Such-and-Such" called "whatever.pdf"', perhaps to add a manual, or a welcoming note&nbsp;<a href=inform:/doc401.html><img border=0 src=inform:/doc_images/help.png></a>||
 status alternative ||Using 'Release along with the source text'&nbsp;<a href=inform:/doc412.html><img border=0 src=inform:/doc_images/help.png></a>||
 status alternative ||Using 'Release along with a solution'&nbsp;<a href=inform:/doc411.html><img border=0 src=inform:/doc_images/help.png></a>||
 status alternative ||Using 'Release along with the library card'&nbsp;<a href=inform:/doc412.html><img border=0 src=inform:/doc_images/help.png></a>||

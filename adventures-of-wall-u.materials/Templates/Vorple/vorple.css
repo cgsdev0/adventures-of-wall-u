@@ -4,6 +4,7 @@ html, body {
 
 input, label {
     background-color: initial;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {

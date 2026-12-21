@@ -70,8 +70,11 @@ The description of the Nokia is "A large, redesigned Nokia that fits nicely in y
 Instead of examining the nokia:
 	if the nokia is switched on:
 		say "It looks like it has several functions: ";
-		place a link to command "Play nokia" reading "[line break]-- Play snake";
-		place a link to command "Use camera" reading "[line break]-- Use camera";
+		say "[line break]-- ";
+		place a link to command "Play nokia" reading "Play snake";
+		say "[line break]-- ";
+		place a link to command "Use camera" reading "Use camera";
+		say "[line break]";
 	continue the action.
 
 after switching on the nokia:

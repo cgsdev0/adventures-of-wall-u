@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+set -e
+
+i7 -r adventures-of-wall-u.inform
+butler push adventures-of-wall-u.materials/Release badcop/wall-u:html

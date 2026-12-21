@@ -1,5 +1,5 @@
 html, body {
-    font-family: "Roboto", sans-serif;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 input, label {
@@ -64,15 +64,6 @@ body.play > div.interpretercredit {
     text-decoration: underline;
 }
 
-/* the following two are specified by the Haven interpreter but are unused in Vorple at the moment */
-.font-proportional {
-    font-family: "Roboto", serif;
-}
-
-.font-fixed-width {
-    font-family: "Roboto Mono", monospace;
-}
-
 
 /* Vorple Screen Effects */
 
@@ -90,14 +81,6 @@ body.play > div.interpretercredit {
 
 .emphasized-font {
     font-style: italic;
-}
-
-.fantasy-font {
-    font-family: fantasy;
-}
-
-.monospace-font {
-    font-family: "Roboto Mono", monospace;
 }
 
 #output span.nowrap-font,

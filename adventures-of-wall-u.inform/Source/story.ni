@@ -1,5 +1,7 @@
 "Adventures of WALL-U" by "badcop".
 
+Include Vorple by Juhana Leinonen.
+Release along with the "Vorple" interpreter.
 Use scoring.
 
 Wisconsin is a region.

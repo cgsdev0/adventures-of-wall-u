@@ -62,17 +62,8 @@ Understand "stop" as stopping.
 Using is an action applying to one thing.
 Understand "use [something]" as using.
 
-Understand "left" as west when the player is the snake.
-Understand "l" as west when the player is the snake.
-Understand "up" as north when the player is the snake.
-Understand "u" as north when the player is the snake.
-Understand "down" as south when the player is the snake.
-Understand "d" as south when the player is the snake.
-Understand "right" as east when the player is the snake.
-Understand "r" as east when the player is the snake.
-
-
 The camera is part of the Nokia.
+The snake is part of the Nokia.
 The selfie is part of the camera.
 
 The description of the Nokia is "A large, redesigned Nokia that fits nicely in your human hand."
@@ -100,10 +91,13 @@ Instead of using the camera:
 Instead of taking a selfie:
 	try using the camera.
 
+Instead of playing the snake:
+	try playing the nokia.
+
 Instead of playing the nokia:
 	if the nokia is switched on:
-		now the player is the snake;
-		now the snake is in A1;
+		now the player is the player snake;
+		now the player snake is in A1;
 		now the score is 1;
 		repeat with C running through cells:
 			Now counter of C is 0;
@@ -149,7 +143,7 @@ When play begins:
 Definition: a cell (called C) is empty if the counter of C is 0.
 
 Instead of stopping:
-	If the player is the snake:
+	If the player is the player snake:
 		say "You stopped playing the game.";
 		Now the player is WALL-U;
 	otherwise:
@@ -189,4 +183,4 @@ To render (this is rendering):
 	apply rowing to {C1, C2, C3, C4};
 	apply rowing to {D1, D2, D3, D4}.
 
-The snake is a neuter animal in A1.
+The player snake is a neuter animal in A1.

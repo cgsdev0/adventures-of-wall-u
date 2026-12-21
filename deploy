@@ -3,4 +3,5 @@
 set -e
 
 i7 -r adventures-of-wall-u.inform
+mv adventures-of-wall-u.materials/Release/play.html adventures-of-wall-u.materials/Release/index.html
 butler push adventures-of-wall-u.materials/Release badcop/wall-u:html

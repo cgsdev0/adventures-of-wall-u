@@ -11,7 +11,7 @@ Release along with the file "3.png".
 Release along with the file "4.png".
 Release along with the file "5.png".
 
-The maximum score is 10.
+The maximum score is 5.
 
 Release along with the file "gsm_images/nokia_1011.jpg".
 Release along with the file "gsm_images/motorola_m300.jpg".
@@ -114,7 +114,7 @@ After going to a room:
 			end the story saying "WALL-U ran out of 2Gs and died.";
 		Otherwise if the 2Gs of WALL-U <= 2:
 			say "Your circuits quake with hunger. You need to find some 2G soon, or you'll be in trouble.";
-		if the 2Gs of WALL-U < 4:
+		if the 2Gs of WALL-U < 4 and WALL-U is lit:
 			say "WALL-U's head-mounted lights power down.";
 			now WALL-U is unlit;
 	continue the action.
@@ -133,7 +133,7 @@ Instead of eating a phone:
 		Now the 2Gs of the noun is 0;
 		Increment the score;
 		say "You consume the 2Gs and feel your energy levels surge.";
-		if the 2Gs of WALL-U >= 4:
+		if the 2Gs of WALL-U >= 4 and WALL-U is unlit:
 			say "WALL-U's head-mounted lights blink to life.";
 			now WALL-U is lit;
 	otherwise:
@@ -277,7 +277,32 @@ Instead of using the Red Button:
 	change the east exit of the Robot Exhibit to The Bunker;
 	change the west exit of the Bunker to The Robot Exhibit.
 
-The Bunker is a room. The Bunker is dark.
+The Bunker is a room. "A cold, concrete bunker. There's nobody around in here. The room feels eerie, and you can't help but wonder what happened to those employees all those years ago...".
+The Bunker is dark.
+
+When play begins:
+	Now the Maxon MX-3204 is in the Bunker.
+
+Instead of using the Maxon MX-3204:
+	If the noun is switched off:
+		say "The phone screen is unlit and lifeless." instead;
+	place an image "4.png" with the description "You prank call the pizzeria.", centered;
+	say "You call the most recent number on the phone. It rings. Someone picks up.".
+
+The light switch is in the Bunker. The light switch is fixed in place.
+
+Understand "flip [something]" as using when the player is in the Bunker.
+Understand "toggle [something]" as using when the player is in the Bunker.
+
+Instead of using the light switch:
+	If in darkness:
+		say "You fumble around in the dark, but you can't find the switch." instead;
+	if the bunker is dark:
+		say "The lights turn on. Bright!";
+		now The bunker is lit;
+	otherwise:
+		say "The lights turn back off.";
+		now The bunker is dark;
 
 Understand "kick [something]" as attacking when the player is in the Roomba Exhibit.
 Understand "throw [something]" as attacking when the player is in the Roomba Exhibit.
@@ -308,9 +333,22 @@ Instead of examining the water fountain when the Motorola MicroTAC 8200 Internat
 Instead of using the Motorola MicroTAC 8200 International:
 	If the noun is switched off:
 		say "The phone screen is unlit and lifeless." instead;
-	place an image "4.png" with the description "You prank call the pizzeria.", centered.
+	say "You snoop through the text messages. Most of the exchanges are boring chats about some apocalyptic this or that; no personal drama to really dig into. You do find a coupon for 80% off a large pepperoni pizza. It expired 3 years ago.".
 
 Understand "thing" and "something" as The Motorola MicroTAC 8200 International when the player is in the Museum Entrance.
+
+The End is a room.
+The End is west of the Museum Entrance.
+The End is north of the Museum Entrance.
+The End is east of the Museum Entrance.
+The End is south of the Museum Entrance.
+
+Check going to The End:
+	If the score < the maximum score:
+		say "You feel you need to find some more sources of 2G before embarking on that journey." instead;
+
+After going to The End:
+	End the story saying "WALL-U went on to prank call every pizzeria in the world.".
 
 Chapter 2 - Snake
 

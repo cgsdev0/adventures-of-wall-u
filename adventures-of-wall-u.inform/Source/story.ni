@@ -217,6 +217,9 @@ The glass is scenery in the Robot Exhibit. The description is "Something punched
 The robots are scenery in the Robot Exhibit. The description is "Various robots that appear to be from different eras. None of them seem functional anymore."
 
 
+Understand "cell phone" as phone.
+Understand "cellphone" as phone.
+
 The initial appearance of the modified Nokia 1011 is "You see some sort of old cell phone on the floor."
 When play begins:
 	Now the modified Nokia 1011 is in the Robot Exhibit.
@@ -264,7 +267,17 @@ The Utility Closet is a room. "A dusty room with shelves filled with various sup
 The yellow door is a door.
 The yellow door is east of the Main Hall and west of the Utility Closet. The yellow door is lockable and locked.
 The Employee Keycard unlocks the yellow door.
-The Roomba Exhibit is west of the Main Hall. "An exhibit showcasing the rich history and complex development of vacuuming robots.[line break][line break]There is one roomba that seems to not be part of the display. It is docked in the corner, charging.[line break][line break]It connects back to the Main Hall to the east."
+
+Instead of using the keycard when the player is in the Main Hall:
+	If the employee keycard is carried by the player:
+		try unlocking the yellow door with the employee keycard.
+
+Before opening the yellow door when the yellow door is locked:
+	If the employee keycard is carried by the player:
+		try unlocking the yellow door with the employee keycard.
+
+The Roomba Exhibit is west of the Main Hall. "An exhibit showcasing the rich history and complex development of vacuuming robots. You couldn't care less.[line break][line break]It connects back to the Main Hall to the east."
+
 
 The lunch table is a supporter in the Utility Closet.
 the lunch table is fixed in place.
@@ -328,7 +341,7 @@ Understand "destroy [something]" as attacking when the player is in the Roomba E
 Understand "disassemble [something]" as attacking when the player is in the Roomba Exhibit.
 Understand "take apart [something]" as attacking when the player is in the Roomba Exhibit.
 
-The charging roomba is in the Roomba Exhibit. The charging roomba is scenery.
+The charging roomba is in the Roomba Exhibit. "There is one roomba that seems to not be part of the display. It is docked in the corner, charging."
 A thing can be strong or fragile. A thing is usually strong.
 The charging roomba is fragile. The charging roomba is portable. The charging room is edible.
 

@@ -12,6 +12,7 @@ Release along with the file "5.png".
 Use scoring.
 
 When play begins:
+		Now the command prompt is "What now? ";
 		preload images { "1.png", "2.png", "3.png", "4.png", "5.png" };
 		place an image "1.png" with the description "The Adventures of WALL-U", centered.
 
@@ -96,6 +97,7 @@ Instead of playing the snake:
 
 Instead of playing the nokia:
 	if the nokia is switched on:
+		Now the command prompt is "N / E / S / W / stop? ";
 		now the player is the player snake;
 		now the player snake is in A1;
 		now the score is 1;
@@ -146,6 +148,7 @@ Instead of stopping:
 	If the player is the player snake:
 		say "You stopped playing the game.";
 		Now the player is WALL-U;
+		Now the command prompt is "What now? ";
 	otherwise:
 		continue the action.
 
@@ -157,6 +160,7 @@ Instead of eating the apple:
 	If the score is 16:
 		say "You won!";
 		Now the player is WALL-U;
+		Now the command prompt is "What now? ";
 	otherwise:
 		Move the apple to a random empty cell.
 

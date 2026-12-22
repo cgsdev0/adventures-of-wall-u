@@ -96,7 +96,7 @@ Understand "phone" as phones.
 A phone has some number called 2Gs. The 2Gs of a phone is usually 2.
 
 
-The Staging Area is a room. Some phones in the Staging Area are defined by the Table of Old 2G Phones. The description of a phone is "[the noun] is a 2G cell phone released in [released].[line break][line break][desc]"
+The Staging Area is a room. Some phones in the Staging Area are defined by the Table of Old 2G Phones. The description of a phone is "[the noun] is a 2G cell phone released in [released].[line break][line break][desc][if not radioless][line break]You can smell the delicious aroma of 2Gs emitting from within."
 
 A game is a kind of value. The games are snake and none.
 A phone has some game. The game of a phone is usually none.
@@ -124,6 +124,12 @@ After tasting a phone:
 		say "You taste some radio waves leaking through the metal.";
 	otherwise:
 		say "It just tastes like cold, radio-less metal.".
+
+After smelling a phone:
+	if the 2Gs of the noun > 0:
+		say "The sweet scent of 2G radio waves wafts through the air.";
+	otherwise:
+		say "It doesn't have any particular scent.".
 
 Instead of eating a phone:
 	if the 2Gs of the noun > 0:
@@ -221,6 +227,8 @@ The modified Nokia 1011 is switched off.
 
 The sign is in the Robot Exhibit. The sign is fixed in place.
 
+Understand "snake" as the Nokia 1011.
+
 The description of the sign is "In large letters, you see 'WALL-U'. The rest of the text is boring and you'd rather not read it."
 
 The Main Hall is south of the Robot Exhibit. "You see a large desk with the words 'TICKETS HERE' shown on the front. There is no one around. There are hallways leading to the north, east, and west. The glass doors are letting in sunlight from outside."
@@ -228,6 +236,15 @@ The Main Hall is south of the Robot Exhibit. "You see a large desk with the word
 The desk is a container in the Main Hall. The desk is scenery.
 
 A brochure is in the Main Hall. "A brochure sits on top of the front desk."
+
+The map is a part of the brochure.
+
+The description of the map is "The main entrance of the museum branches off in 3 directions:[line break][line break]
+- West:  Utility Closet[line break]
+- East:  Roomba Exhibit[line break]
+- North: Robot Exhibit
+
+There's also a drawing of a water fountain outside of the main entrance."
 
 The description of the brochure is "A map of the 'Digital Robotics History Museum'. It has no screen, and you hate it for that.".
 The brochure is edible.
@@ -313,9 +330,11 @@ Understand "take apart [something]" as attacking when the player is in the Roomb
 
 The charging roomba is in the Roomba Exhibit. The charging roomba is scenery.
 A thing can be strong or fragile. A thing is usually strong.
-The charging roomba is fragile.
+The charging roomba is fragile. The charging roomba is portable. The charging room is edible.
 
-Instead of attacking or dropping a fragile thing:
+The description of the charging roomba is "It's been abandoned on full charge for years. It looks weak and pathetic compared to your mighty robotic frame. You imagine you could easily defeat it in combat, if you so desired.".
+
+Instead of attacking or dropping or eating a fragile thing:
     now the noun is nowhere;
     say "[The noun] breaks into thousands of pieces!";
 		say "Something that was inside clatters to the floor.";
@@ -447,7 +466,7 @@ Instead of playing a phone:
 		continue the action.
 
 After going to a cell (called D):
-	if the counter of D > 0:
+	if the counter of D > 1:
 		end the story saying "When you die in snake, you die in real life.";
 	Now counter of D is the snake score;
 	if the location of the apple is D:
@@ -502,13 +521,13 @@ Instead of eating the apple:
 
 To decide what text is the displayed form of (R - a cell) (this is displaying):
 	if counter of R is snake score:
-		decide on "@ ";
+		decide on "W ";
 	otherwise if counter of R is 1:
 		decide on "o ";
 	otherwise if counter of R is greater than 0:
 		decide on "O ";
 	otherwise if the location of the apple is R:
-		decide on "A ";
+		decide on "@ ";
 	otherwise:
 		decide on "_ ";
 

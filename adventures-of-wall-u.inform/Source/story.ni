@@ -86,6 +86,9 @@ The park is in Wisconsin. The park is west of the pizzeria.
 
 Cambodia is a region.
 
+Rule for printing the description of a dark room:
+    say "It's too dark to see anything. You notice you don't have enough 2Gs to run your headlights at the moment. Unfortunate!" instead.
+
 
 A phone is a kind of device.
 A phone is usually switched on.
@@ -249,7 +252,7 @@ The description of the map is "The main entrance of the museum branches off in 3
 
 There's also a drawing of a water fountain outside of the main entrance."
 
-The description of the brochure is "A map of the 'Digital Robotics History Museum'. It has no screen, and you hate it for that.".
+The description of the brochure is "A map of Wisconsin[apostrophe]s 'Digital Robotics History Museum'. It has no screen, and you hate it for that.".
 The brochure is edible.
 
 Instead of examining the desk when the Siemens S6 is in the Staging Area:

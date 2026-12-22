@@ -3,6 +3,7 @@
 Include Vorple by Juhana Leinonen.
 Include Vorple Hyperlinks by Juhana Leinonen.
 Include Vorple Multimedia by Juhana Leinonen.
+Include Vorple Status Line by Juhana Leinonen.
 Release along with the "Vorple" interpreter.
 Release along with the file "1.png".
 Release along with the file "2.png".
@@ -11,7 +12,12 @@ Release along with the file "4.png".
 Release along with the file "5.png".
 Use scoring.
 
+The left hand Vorple status line is "You are: [the printed name of the player]".
+The middle Vorple status line is "Location: [the player's surroundings]".
+The right hand Vorple status line is "Time: [time of day]".
+
 When play begins:
+    construct the Vorple status line with 3 columns;
 		Now the command prompt is "What now? ";
 		preload images { "1.png", "2.png", "3.png", "4.png", "5.png" };
 		place an image "1.png" with the description "The Adventures of WALL-U", centered.
@@ -95,15 +101,22 @@ Instead of taking a selfie:
 Instead of playing the snake:
 	try playing the nokia.
 
+The snake score is a number that varies.
+When play begins, now the snake score is 0.
+
+The printed name of the player snake is "Snake".
+
 Instead of playing the nokia:
 	if the nokia is switched on:
 		Now the command prompt is "N / E / S / W / stop? ";
 		now the player is the player snake;
 		now the player snake is in A1;
-		now the score is 1;
+		now the right hand Vorple status line is "Score: [the snake score]";
+		now the snake score is 1;
 		repeat with C running through cells:
 			Now counter of C is 0;
-		Now counter of A1 is the score;
+		Now counter of A1 is the snake score;
+		Now the apple is in a random empty cell;
 		apply rendering;
 	otherwise:
 		say "You think you might need to turn it on first.".
@@ -111,13 +124,13 @@ Instead of playing the nokia:
 After going to a cell (called D):
 	if the counter of D > 0:
 		end the story saying "When you die in snake, you die in real life.";
-	Now counter of D is the score;
+	Now counter of D is the snake score;
 	if the location of the apple is D:
 		try eating the apple;
 	repeat with C running through cells:
 		if the counter of C > 0:
 			Decrement counter of C;
-	Now counter of D is the score;
+	Now counter of D is the snake score;
 	apply rendering.
 
 A cell is a kind of room.
@@ -139,33 +152,34 @@ A4 is north of B4. B4 is north of C4. C4 is north of D4. D4 is north of A4.
 
 The apple is edible. The apple is fixed in place.
 
-When play begins:
-	Now the apple is in a random cell.
 
 Definition: a cell (called C) is empty if the counter of C is 0.
 
 Instead of stopping:
 	If the player is the player snake:
 		say "You stopped playing the game.";
+		say "Your final score was [the snake score]!";
 		Now the player is WALL-U;
+		Now the right hand Vorple status line is "Time: [time of day]";
 		Now the command prompt is "What now? ";
 	otherwise:
 		continue the action.
 
 Instead of eating the apple:
-	Increment the score;
+	Increment the snake score;
 	repeat with C running through cells:
 		if the counter of C > 0:
 			Increment counter of C;
-	If the score is 16:
+	If the snake score is 16:
 		say "You won!";
 		Now the player is WALL-U;
+		Now the right hand Vorple status line is "Time: [time of day]";
 		Now the command prompt is "What now? ";
 	otherwise:
 		Move the apple to a random empty cell.
 
 To decide what text is the displayed form of (R - a cell) (this is displaying):
-	if counter of R is score:
+	if counter of R is snake score:
 		decide on "@ ";
 	otherwise if counter of R is 1:
 		decide on "o ";
